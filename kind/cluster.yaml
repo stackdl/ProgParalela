@@ -1,0 +1,9 @@
+# Cluster local: 1 nodo de control + 2 nodos de trabajo.
+# Va fuera de k8s/ porque lo lee kind, no kubectl.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: comprobantes
+nodes:
+  - role: control-plane
+  - role: worker
+  - role: worker

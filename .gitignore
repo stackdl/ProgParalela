@@ -1,0 +1,10 @@
+datos/
+resultados/*
+!resultados/secuencial.json
+!resultados/mediciones.csv
+!resultados/tablas.txt
+!resultados/paso4.txt
+!resultados/rendimiento.png
+!resultados/granularidad.png
+__pycache__/
+*.pyc

@@ -1,0 +1,27 @@
+{
+  "resultado": {
+    "procesados": 20000,
+    "aceptados": 19018,
+    "rechazados": 982,
+    "rechazos_por_motivo": {
+      "igv_incorrecto": 369,
+      "ruc_invalido": 200,
+      "total_incorrecto": 196,
+      "xml_malformado": 217
+    },
+    "aceptados_por_tipo": {
+      "01": 11349,
+      "03": 7669
+    },
+    "base_soles": "1948965631.05",
+    "igv_soles": "350813814.78",
+    "total_soles": "2299779445.83",
+    "huella_global": "dcf95bc116d098ee50e51a0e5ca25e8ca0935b4a80ef248ed34eb04cd2ee5c68"
+  },
+  "medicion": {
+    "modo": "secuencial",
+    "iteraciones_sello": 30000,
+    "segundos": 83.517,
+    "tareas_por_segundo": 239.5
+  }
+}

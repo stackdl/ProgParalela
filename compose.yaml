@@ -1,0 +1,43 @@
+# Prueba local antes de Kubernetes. Uso: docker compose up -d --scale worker=4
+name: comprobantes
+
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  master:
+    image: comprobantes-master:1.0
+    build: { context: ., dockerfile: Dockerfile.master }
+    environment:
+      REDIS_HOST: redis
+      TAMANO_BLOQUE: "25"
+      ITERACIONES_SELLO: "30000"
+    depends_on:
+      redis: { condition: service_healthy }
+
+  worker:
+    image: comprobantes-worker:1.0
+    build: { context: ., dockerfile: Dockerfile.worker }
+    environment:
+      REDIS_HOST: redis
+      INACTIVIDAD_MS: "5000"
+    depends_on:
+      redis: { condition: service_healthy }
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 128M }
+
+  cliente:
+    image: comprobantes-master:1.0
+    profiles: ["herramientas"]
+    user: "0"            # para escribir en la carpeta resultados del equipo
+    environment:
+      MASTER_URL: http://master:8000
+    volumes:
+      - ./resultados:/srv/resultados

@@ -1,0 +1,58 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: redis-datos
+  namespace: comprobantes
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: comprobantes
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate               # nunca dos Redis sobre el mismo volumen
+  selector:
+    matchLabels: { app: redis }
+  template:
+    metadata:
+      labels: { app: redis }
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          args: ["--appendonly", "yes", "--dir", "/data"]   # AOF: sobrevive a reinicios
+          ports:
+            - containerPort: 6379
+          resources:
+            requests: { cpu: 100m, memory: 64Mi }
+            limits: { cpu: "1", memory: 256Mi }
+          readinessProbe:
+            exec: { command: ["redis-cli", "ping"] }
+            periodSeconds: 3
+          livenessProbe:
+            tcpSocket: { port: 6379 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          volumeMounts:
+            - { name: datos, mountPath: /data }
+      volumes:
+        - name: datos
+          persistentVolumeClaim:
+            claimName: redis-datos
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  namespace: comprobantes
+spec:
+  selector: { app: redis }
+  ports:
+    - port: 6379

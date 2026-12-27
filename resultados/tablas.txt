@@ -1,0 +1,11 @@
+TABLA 1. Replicas (bloque de 25)
+P;Tp_s;desv_s;Sp;Ep;tareas_s;calculo_total_s;overhead;desbalance;n
+1;85.05;0.65;1.00;100.0%;235.2;84.07;1.16%;0.00%;3
+2;43.16;1.74;1.97;98.5%;463.8;85.49;0.96%;0.00%;3
+4;25.49;2.07;3.34;83.4%;787.8;100.51;1.42%;0.83%;3
+TABLA 2. Tamano de bloque (P=4)
+bloque;Tp_s;desv_s;tareas_s;overhead;n
+1;27.18;1.95;738.4;16.18%;3
+25;25.49;2.07;787.8;1.42%;3
+200;24.60;0.29;813.0;1.22%;3
+Corridas que coinciden con el secuencial: 15 de 15

@@ -1,0 +1,18 @@
+# Toda la configuracion vive aqui: ni IP ni parametros fijos en el codigo.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: configuracion
+  namespace: comprobantes
+data:
+  REDIS_HOST: "redis"            # nombre del Service, lo resuelve el DNS interno
+  REDIS_PUERTO: "6379"
+  PUERTO: "8000"
+  CANTIDAD: "20000"
+  SEMILLA: "2026"
+  TAMANO_BLOQUE: "25"
+  ITERACIONES_SELLO: "30000"
+  # Debe ser mayor que lo que tarda un bloque (25 tareas = ~0.1 s).
+  INACTIVIDAD_MS: "5000"
+  DIR_RESULTADOS: "/tmp/resultados"
+  RUTA_REFERENCIA: "/tmp/resultados/secuencial.json"

@@ -1,0 +1,14 @@
+# Etapa 1: instala las dependencias (no pasa a la imagen final)
+FROM python:3.12-slim AS dependencias
+COPY requirements.txt .
+RUN pip install --no-cache-dir --target=/deps -r requirements.txt
+
+# Etapa 2: imagen final, solo con lo necesario para ejecutar
+FROM python:3.12-slim
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/deps
+WORKDIR /srv
+COPY --from=dependencias /deps /deps
+COPY app ./app
+USER 10001
+EXPOSE 8000
+CMD ["python", "-m", "app.master"]
